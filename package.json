@@ -10,9 +10,12 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@langchain/community": "^1.1.19",
+    "@langchain/core": "^1.1.28",
     "@nuxt/ui": "^4.5.0",
     "@nuxtjs/mdc": "^0.20.1",
     "nuxt": "^4.3.1",
+    "pdf-parse": "1",
     "tailwindcss": "^4.2.1",
     "vue": "^3.5.28",
     "vue-router": "^4.6.4"

@@ -47,6 +47,29 @@ function copyMessage(text: string) {
             <p v-else-if="part.type === 'text'" class="whitespace-pre-wrap">
               {{ part.text }}
             </p>
+
+            <!-- Uploaded document card -->
+            <div
+              v-else-if="part.type === 'document'"
+              class="rounded-lg border border-(--ui-border) bg-(--ui-bg-elevated) p-3"
+            >
+              <div class="flex items-center gap-2">
+                <UIcon name="i-lucide-file-text" class="size-4 shrink-0 text-(--ui-primary)" />
+                <span class="truncate text-sm font-medium text-(--ui-text-highlighted)">
+                  {{ part.filename }}
+                </span>
+                <UBadge
+                  v-if="part.pageCount"
+                  :label="`${part.pageCount} page${part.pageCount !== 1 ? 's' : ''}`"
+                  color="neutral"
+                  variant="subtle"
+                  size="xs"
+                />
+              </div>
+              <p class="mt-2 line-clamp-3 text-xs leading-relaxed text-(--ui-text-muted)">
+                {{ part.preview }}
+              </p>
+            </div>
           </template>
 
           <!-- Citation references -->

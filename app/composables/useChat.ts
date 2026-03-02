@@ -215,6 +215,7 @@ export function useChat() {
   const status = ref<ChatStatus>('ready')
   const input = ref('')
   const retrievedSources = ref<Citation[]>([...mockResponses.map.citations])
+  const documentContext = ref<string>('')
 
   let streamInterval: ReturnType<typeof setInterval> | null = null
 
@@ -302,10 +303,28 @@ export function useChat() {
     }
   }
 
+  function addDocument(filename: string, content: string, pageCount: number) {
+    const preview = content.slice(0, 500) + (content.length > 500 ? '...' : '')
+    documentContext.value = content
+
+    messages.value.push({
+      id: crypto.randomUUID(),
+      role: 'user',
+      parts: [{
+        type: 'document',
+        filename,
+        preview,
+        fullText: content,
+        pageCount
+      }]
+    })
+  }
+
   function clearChat() {
     stopStreaming()
     messages.value = []
     retrievedSources.value = []
+    documentContext.value = ''
     input.value = ''
     status.value = 'ready'
   }
@@ -315,9 +334,11 @@ export function useChat() {
     status: computed(() => status.value),
     input,
     retrievedSources,
+    documentContext: readonly(documentContext),
     sendMessage,
     stop,
     reload,
+    addDocument,
     clearChat
   }
 }

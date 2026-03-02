@@ -18,6 +18,9 @@ logs
 .fleet
 .idea
 
+# Uploaded documents
+server/data/documents/
+
 # Local env files
 .env
 .env.*
